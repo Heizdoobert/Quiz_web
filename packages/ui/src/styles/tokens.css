@@ -11,6 +11,13 @@
   --color-vividOrange: #FF6B00;
   --color-deepOrange: #D44800;
 
+  /* Semantic Kebab-case mappings */
+  --color-vivid-orange: #FF6B00;
+  --color-bright-orange: #FFA500;
+  --color-deep-orange: #D44800;
+  --color-light-orange: #FFB878;
+  --color-light-orange-white: #FFF0E0;
+
   --color-secondary: #3b82f6;
   --color-secondary-hover: #2563eb;
   --color-secondary-active: #1d4ed8;

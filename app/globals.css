@@ -18,6 +18,17 @@
   --color-cat-nft: #FF007F;
   --color-cat-l1: #3071FF;
   --color-elevation-2: #14163A;
+
+  /* Vivid Orange / Cyber Sunset Theme Tokens */
+  --color-vivid-orange: #FF6B00;
+  --color-bright-orange: #FFA500;
+  --color-deep-orange: #D44800;
+  --color-light-orange: #FFB878;
+  --color-light-orange-white: #FFF0E0;
+  --color-primary-orange: #FF6B00;
+  --color-primary-orange-hover: #FFA500;
+  --color-border-orange: rgba(255, 107, 0, 0.35);
+  --color-glow-orange: rgba(255, 107, 0, 0.25);
 }
 
 @theme {
@@ -36,6 +47,17 @@
   --color-cat-nft: #FF007F;
   --color-cat-l1: #3071FF;
   --color-elevation-2: #14163A;
+
+  /* Vivid Orange / Cyber Sunset Theme Utilities */
+  --color-vivid-orange: #FF6B00;
+  --color-bright-orange: #FFA500;
+  --color-deep-orange: #D44800;
+  --color-light-orange: #FFB878;
+  --color-light-orange-white: #FFF0E0;
+  --color-primary-orange: #FF6B00;
+  --color-primary-orange-hover: #FFA500;
+  --color-border-orange: rgba(255, 107, 0, 0.35);
+  --color-glow-orange: rgba(255, 107, 0, 0.25);
 }
 
 body {
@@ -82,7 +104,7 @@ body {
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(135deg, rgba(0, 255, 204, 0.4), rgba(108, 92, 231, 0.4));
+    background: linear-gradient(135deg, rgba(255, 107, 0, 0.45), rgba(108, 92, 231, 0.4));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;

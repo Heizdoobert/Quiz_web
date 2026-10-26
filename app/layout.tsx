@@ -164,7 +164,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${jetbrainsMono.variable} font-sans bg-deep-space text-slate-100 min-h-screen antialiased selection:bg-neo-mint selection:text-deep-space`}
+        className={`${jetbrainsMono.variable} font-sans bg-deep-space text-slate-100 min-h-screen antialiased selection:bg-vivid-orange selection:text-white`}
       >
         <PostHogProvider>
           <Providers>

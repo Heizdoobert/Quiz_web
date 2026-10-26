@@ -11,4 +11,15 @@
   --color-vividOrange: #FF6B00;
   /* 6 Cam Đậm – Tông cam trầm hơn ở cuối dải, tạo độ khối và chiều sâu. */
   --color-deepOrange: #D44800;
+
+  /* Semantic Kebab-case mappings for Tailwind CSS */
+  --color-vivid-orange: #FF6B00;
+  --color-bright-orange: #FFA500;
+  --color-deep-orange: #D44800;
+  --color-light-orange: #FFB878;
+  --color-light-orange-white: #FFF0E0;
+  --color-primary-orange: #FF6B00;
+  --color-primary-orange-hover: #FFA500;
+  --color-border-orange: rgba(255, 107, 0, 0.35);
+  --color-glow-orange: rgba(255, 107, 0, 0.25);
 }
