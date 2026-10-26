@@ -65,7 +65,7 @@ export default function QuestionFront({
             </span>
           ) : (
             <span
-              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-neo-mint/10 border border-neo-mint/30 text-[10px] font-heading font-bold text-neo-mint"
+              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-vivid-orange/10 border border-vivid-orange/30 text-[10px] font-heading font-bold text-bright-orange"
               title="Verified Core Question"
             >
               <ShieldCheck className="w-3 h-3" />
@@ -90,7 +90,7 @@ export default function QuestionFront({
           <button
             type="button"
             onClick={onOpenTimerSettings}
-            className="text-slate-400 hover:text-white ml-1 p-0.5 rounded transition-colors active:scale-90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-neo-mint cursor-pointer"
+            className="text-slate-400 hover:text-white ml-1 p-0.5 rounded transition-colors active:scale-90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-bright-orange cursor-pointer"
             title="Timer Settings"
             aria-label="Timer Settings"
           >
@@ -104,16 +104,16 @@ export default function QuestionFront({
             type="button"
             disabled={fiftyFiftyUsed || isSubmitting}
             onClick={onUse5050}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-cyber-border bg-deep-space/80 hover:bg-cyber-violet-light hover:border-electric-indigo hover:text-neo-mint text-slate-300 disabled:opacity-30 disabled:pointer-events-none active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neo-mint transition-all cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-cyber-border bg-deep-space/80 hover:bg-cyber-violet-light hover:border-vivid-orange hover:text-bright-orange text-slate-300 disabled:opacity-30 disabled:pointer-events-none active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-orange transition-all cursor-pointer"
             title="Eliminate 2 wrong options"
           >
-            <Sparkles className="w-3 h-3 text-neo-mint" /> 50:50
+            <Sparkles className="w-3 h-3 text-bright-orange" /> 50:50
           </button>
           <button
             type="button"
             disabled={skipUsed || isSubmitting}
             onClick={onUseSkip}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-cyber-border bg-deep-space/80 hover:bg-cyber-violet-light hover:border-electric-indigo hover:text-neo-mint text-slate-300 disabled:opacity-30 disabled:pointer-events-none active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-indigo transition-all cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-cyber-border bg-deep-space/80 hover:bg-cyber-violet-light hover:border-vivid-orange hover:text-bright-orange text-slate-300 disabled:opacity-30 disabled:pointer-events-none active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-orange transition-all cursor-pointer"
             title="Skip this question"
           >
             <FastForward className="w-3 h-3 text-electric-indigo" /> Skip
@@ -130,7 +130,7 @@ export default function QuestionFront({
 
       {/* Options Grid or Unlock Sponsor CTA */}
       {!isUnlocked ? (
-        <div className="flex flex-col items-center justify-center p-6 sm:p-8 bg-deep-space/85 border border-neo-mint/40 rounded-2xl text-center backdrop-blur-md my-auto">
+        <div className="flex flex-col items-center justify-center p-6 sm:p-8 bg-deep-space/85 border border-vivid-orange/40 rounded-2xl text-center backdrop-blur-md my-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crypto-gold/15 border border-crypto-gold/40 text-crypto-gold text-xs font-bold font-heading uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Unlock Question</span>
@@ -140,7 +140,7 @@ export default function QuestionFront({
             Ready for the challenge?
           </h3>
           <p className="text-xs sm:text-sm text-slate-300 max-w-md mb-6 leading-relaxed">
-            Click the button below to <span className="text-neo-mint font-bold">open our sponsor tab</span> and activate the countdown timer!
+            Click the button below to <span className="text-bright-orange font-bold">open our sponsor tab</span> and activate the countdown timer!
           </p>
 
           <motion.button
@@ -149,11 +149,11 @@ export default function QuestionFront({
             whileTap={{ scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 400, damping: 20 }}
             onClick={onUnlock}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-base font-black font-heading rounded-2xl bg-linear-to-r from-neo-mint via-cat-l1 to-electric-indigo hover:opacity-95 text-deep-space cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neo-mint"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-base font-black font-heading rounded-2xl bg-linear-to-r from-bright-orange via-vivid-orange to-deep-orange hover:opacity-95 text-white cursor-pointer shadow-lg shadow-vivid-orange/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-orange"
           >
-            <Rocket className="w-5 h-5 text-deep-space" />
+            <Rocket className="w-5 h-5 text-white" />
             <span>START ANSWERING</span>
-            <ExternalLink className="w-4 h-4 text-deep-space opacity-80" />
+            <ExternalLink className="w-4 h-4 text-white opacity-80" />
           </motion.button>
 
           <span className="text-[11px] text-slate-400 mt-3 font-medium">
@@ -161,7 +161,7 @@ export default function QuestionFront({
           </span>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-auto" role="group" aria-label="Answer options">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-auto" role="radiogroup" aria-label="Answer options">
           {question.options.map((opt, idx) => {
             const isEliminated = eliminatedIndices.includes(idx);
             const isClicked = clickedIdx === idx;
@@ -171,28 +171,30 @@ export default function QuestionFront({
               <motion.button
                 key={idx}
                 type="button"
+                role="radio"
+                aria-checked={isClicked}
                 disabled={isEliminated || isSubmitting}
                 onClick={() => handleOptionClick(idx)}
-                whileHover={isEliminated || isSubmitting ? {} : { scale: 1.015, filter: 'brightness(1.1)' }}
+                whileHover={isEliminated || isSubmitting ? {} : { scale: 1.015, filter: 'brightness(1.08)' }}
                 whileTap={isEliminated || isSubmitting ? {} : { scale: 0.97 }}
                 transition={{ type: 'spring', stiffness: 450, damping: 25 }}
-                className={`flex items-center gap-3.5 p-4 rounded-2xl border text-left transition-[color,background-color,border-color,opacity,box-shadow] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neo-mint ${
+                className={`flex items-center gap-3.5 p-4 rounded-2xl border text-left transition-[color,background-color,border-color,opacity,box-shadow] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-orange ${
                   isEliminated
                     ? 'opacity-20 bg-deep-space border-[#1C1E3A] cursor-not-allowed pointer-events-none'
                     : isClicked && isSubmitting
-                    ? 'bg-[#222344] border-neo-mint ring-1 ring-neo-mint cursor-wait'
+                    ? 'bg-vivid-orange text-white border-bright-orange ring-2 ring-bright-orange shadow-lg shadow-vivid-orange/30 cursor-wait'
                     : isSubmitting
                     ? 'bg-[#131428]/60 border-cyber-border/60 opacity-60 cursor-not-allowed'
-                    : 'bg-[#131428]/80 border-cyber-border hover:border-neo-mint hover:bg-[#222344] cursor-pointer'
+                    : 'bg-[#131428]/80 border-cyber-border hover:border-vivid-orange hover:bg-vivid-orange/15 cursor-pointer'
                 }`}
               >
                 <span className={`w-8 h-8 flex items-center justify-center rounded-xl border text-xs font-black font-heading transition-all shrink-0 ${
                   isClicked && isSubmitting
-                    ? 'bg-neo-mint/20 border-neo-mint text-neo-mint'
-                    : 'bg-cyber-violet border-cyber-border text-slate-300 group-hover:bg-neo-mint group-hover:text-deep-space group-hover:border-neo-mint'
+                    ? 'bg-white/20 border-white text-white'
+                    : 'bg-cyber-violet border-cyber-border text-slate-300 group-hover:bg-vivid-orange group-hover:text-white group-hover:border-bright-orange'
                 }`}>
                   {isClicked && isSubmitting ? (
-                    <Loader2 className="w-4 h-4 animate-spin text-neo-mint" />
+                    <Loader2 className="w-4 h-4 animate-spin text-white" />
                   ) : (
                     letter
                   )}

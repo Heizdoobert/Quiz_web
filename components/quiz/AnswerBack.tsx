@@ -90,7 +90,7 @@ export default function AnswerBack({
           <span className="text-xs font-bold font-heading text-slate-400 uppercase tracking-wider">
             Correct Answer:
           </span>
-          <p className="text-base font-bold font-heading text-neo-mint mt-0.5">
+          <p className="text-base font-bold font-heading text-bright-orange mt-0.5">
             {letters[result.correctIndex]}: {question.options[result.correctIndex]}
           </p>
         </div>
@@ -133,7 +133,7 @@ export default function AnswerBack({
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 450, damping: 25 }}
-            className="flex items-center gap-2 px-6 py-3 bg-linear-to-r from-neo-mint to-electric-indigo hover:opacity-95 text-deep-space font-black font-heading rounded-xl text-sm cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neo-mint focus-visible:ring-offset-2 focus-visible:ring-offset-cyber-violet"
+            className="flex items-center gap-2 px-6 py-3 bg-linear-to-r from-bright-orange via-vivid-orange to-deep-orange hover:opacity-95 text-white font-black font-heading rounded-xl text-sm cursor-pointer group shadow-lg shadow-vivid-orange/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-orange focus-visible:ring-offset-2 focus-visible:ring-offset-cyber-violet"
           >
             <span>Next Question</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

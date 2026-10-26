@@ -67,7 +67,7 @@ export default function QuizCard({
               particleCount: 80,
               spread: 70,
               origin: { y: 0.6 },
-              colors: ['#00FFCC', '#6C5CE7', '#FFD166', '#FF4757'],
+              colors: ['#FF6B00', '#FFA500', '#FFD166', '#FFFFFF', '#D44800'],
             });
           });
         } else {
@@ -81,7 +81,7 @@ export default function QuizCard({
   if (!question) {
     return (
       <div className="w-full min-h-105 flex flex-col items-center justify-center p-8 glass glass-border glass-edge rounded-3xl shadow-2xl shadow-black/60 text-center">
-        <Rocket className="w-12 h-12 text-neo-mint mb-4 animate-bounce" />
+        <Rocket className="w-12 h-12 text-vivid-orange mb-4 animate-bounce" />
         <h2 className="text-2xl font-bold text-white mb-2">No Quiz Questions Yet</h2>
         <p className="text-sm text-slate-300 max-w-md mb-6">
           Be the first to contribute! Add your own custom questions to kick off the trivia session.
@@ -89,7 +89,7 @@ export default function QuizCard({
         <button
           type="button"
           onClick={onAddQuestionClick}
-          className="inline-flex items-center gap-2 px-6 py-3 bg-linear-to-r from-neo-mint to-electric-indigo hover:opacity-95 active:scale-95 text-deep-space font-black font-heading rounded-xl shadow-lg shadow-neo-mint/20 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neo-mint focus-visible:ring-offset-2 focus-visible:ring-offset-cyber-violet"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-linear-to-r from-bright-orange via-vivid-orange to-deep-orange hover:opacity-95 active:scale-95 text-white font-black font-heading rounded-xl shadow-lg shadow-vivid-orange/30 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-orange focus-visible:ring-offset-2 focus-visible:ring-offset-cyber-violet"
         >
           <PlusCircle className="w-4 h-4" /> Add First Question
         </button>

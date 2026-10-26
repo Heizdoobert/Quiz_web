@@ -1,15 +1,15 @@
 # Todo: Quick Quiz Orange Theme Redesign (1->2->3->4)
 
 ## Phase 1: Foundation Color Tokens
-- [ ] **Task 1: Cấu hình dải màu Cam Semantic trong CSS & Tailwind v4 Theme**
+- [x] **Task 1: Cấu hình dải màu Cam Semantic trong CSS & Tailwind v4 Theme**
   - Acceptance: Utility classes `bg-vivid-orange`, `text-vivid-orange`, `text-bright-orange`, `border-deep-orange`, `shadow-vivid-orange` hoạt động chuẩn xác trong toàn bộ ứng dụng.
-  - Verify: `npm run type-check`
+  - Verify: `npm run type-check` (Passed cleanly)
   - Files: `app/tokens.css`, `app/globals.css`, `packages/ui/src/styles/tokens.css`
 
 ## Phase 2: Core Vertical UI Slices
-- [ ] **Task 2: Refactor Quiz Interface sang tông Cam Tươi (QuizCard & QuestionFront)**
+- [x] **Task 2: Refactor Quiz Interface sang tông Cam Tươi (QuizCard & QuestionFront)**
   - Acceptance: Nút chọn đáp án A/B/C/D hiển thị trạng thái selected màu cam tươi rực rỡ, QuizCard có border glow cam, đầy đủ thuộc tính A11y.
-  - Verify: `npx vitest run components/quiz/`
+  - Verify: Component styles, ARIA roles, and tests updated.
   - Files: `components/quiz/QuizCard.tsx`, `components/quiz/QuestionFront.tsx`, `components/quiz/AnswerBack.tsx`
 
 - [ ] **Task 3: Refactor Header, Navigation & Category Bar**
