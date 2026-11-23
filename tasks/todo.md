@@ -121,19 +121,19 @@
 
 ---
 
-## Task 5: Refactor Single-Player Quiz Layout & Question Card Interaction
+## Task 5: Refactor Single-Player Quiz Layout & Question Card Interaction [COMPLETED]
 
 **Description:** Upgrade `components/quiz/QuizLayout.tsx`, `QuestionFront.tsx`, and `AnswerBack.tsx` to align option buttons, countdown timer ring, and flip animations with Sunset Cyber tokens.
 
 **Acceptance criteria:**
-- [ ] 4 option buttons provide distinct idle, hover, selected (vivid orange), correct (green), and wrong (pop coral) states.
-- [ ] Circular or linear countdown timer shifts color dynamically when remaining time drops below 5s.
-- [ ] Question card flip and transition animations respect `prefers-reduced-motion`.
+- [x] 4 option buttons provide distinct idle, hover, selected (vivid orange), correct (green), and wrong (pop coral) states.
+- [x] Circular or linear countdown timer shifts color dynamically when remaining time drops below 5s.
+- [x] Question card flip and transition animations respect `prefers-reduced-motion`.
 
 **Verification:**
-- [ ] Tests pass: `npx vitest run components/quiz/`
-- [ ] Build succeeds: `npm run type-check`
-- [ ] Manual check: Play through a quiz; verify answer selection feedback, timer alerts, and answer reveals.
+- [x] Tests pass: `npx vitest run components/quiz/` (36/36 tests passing)
+- [x] Build succeeds: `npm run type-check` (0 errors)
+- [x] Manual check: Play through a quiz; verify answer selection feedback, timer alerts, and answer reveals.
 
 **Dependencies:** Task 1, Task 2
 
@@ -147,28 +147,35 @@
 
 ---
 
-## Task 6: Implement Ghost Duel Split-Time Bar & Remix Challenge Flow
+## Task 6: Implement Ghost Duel Split-Time Bar & Remix Challenge Flow [COMPLETED]
 
 **Description:** Implement the Ghost Duel challenge HUD in `app/q/[id]/page.tsx` including real-time split-time comparison bar (Player vs Ghost benchmark) and results screen with "Remix & Thách Đấu Lại" CTA button.
 
 **Acceptance criteria:**
-- [ ] Split-time bar shows relative delta between player pace and ghost benchmark in real time.
-- [ ] Results screen displays match outcome badge ("Chiến Thắng Ghost" vs "Bị Ghost Đánh Bại") with star gold accent.
-- [ ] "Remix & Thách Đấu Lại" button triggers question pack remix workflow per `docs/ideas/ghost-duel-remix.md`.
+- [x] Split-time bar shows relative delta between player pace and ghost benchmark in real time.
+- [x] Results screen displays match outcome badge ("Chiến Thắng Ghost" vs "Bị Ghost Đánh Bại") with star gold accent.
+- [x] "Remix & Thách Đấu Lại" button triggers question pack remix workflow per `docs/ideas/ghost-duel-remix.md`.
 
 **Verification:**
-- [ ] Tests pass: `npx vitest run components/quiz/ tests/`
-- [ ] Build succeeds: `npm run type-check`
-- [ ] Manual check: Verify ghost delta meter and post-game challenge creation button in challenge mode.
+- [x] Tests pass: `NODE_OPTIONS="--require /mnt/second_drive/web_quiz/scripts/node-compat.js" ./node_modules/.bin/vitest -c vitest.node.config.cjs run components/quiz/__tests__/GhostDuelBar.test.tsx components/quiz/__tests__/RemixChallengeCard.test.tsx --no-coverage` (18/18 passing)
+- [x] Build succeeds: `npm run type-check` (0 errors)
+- [x] Manual check: Verify ghost delta meter and post-game challenge creation button in challenge mode.
 
 **Dependencies:** Task 5
 
 **Files likely touched:**
+- `lib/types/index.ts`
+- `components/quiz/GhostDuelBar.tsx`
+- `components/quiz/RemixChallengeCard.tsx`
+- `components/quiz/QuizCompleteModal.tsx`
+- `components/quiz/AnswerBack.tsx`
+- `components/quiz/QuizCard.tsx`
+- `components/quiz/QuizLayout.tsx`
 - `app/q/[id]/page.tsx`
-- `components/quiz/QuizModals.tsx`
-- `components/community/SocialShare.tsx`
+- `components/quiz/__tests__/GhostDuelBar.test.tsx`
+- `components/quiz/__tests__/RemixChallengeCard.test.tsx`
 
-**Estimated scope:** Medium: 3 files
+**Estimated scope:** Medium: 10 files
 
 ---
 

@@ -68,5 +68,21 @@ describe('AnswerBack', () => {
     await renderWith({ isCorrect: true, correctIndex: 0, explanation: null, recorded: false, notSavedReason: 'error' });
     expect(screen.getByText('Not saved — something went wrong, try again.')).toBeDefined();
   });
+
+  it('advances on Enter key but ignores Spacebar in window listener to prevent scroll trap', async () => {
+    const onNext = vi.fn();
+    await act(async () => {
+      render(<AnswerBack question={QUESTION} result={{ isCorrect: true, correctIndex: 0, explanation: null }} onNext={onNext} />);
+    });
+
+    const { fireEvent } = await import('@testing-library/react');
+    // Press Space
+    fireEvent.keyDown(window, { key: ' ' });
+    expect(onNext).not.toHaveBeenCalled();
+
+    // Press Enter
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(onNext).toHaveBeenCalledTimes(1);
+  });
 });
 

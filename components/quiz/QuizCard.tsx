@@ -1,11 +1,12 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
-import { AnswerSubmissionResult, ClientQuestion, UserStats } from '@/lib/types';
+import { motion, useReducedMotion } from 'framer-motion';
+import { AnswerSubmissionResult, ClientQuestion, UserStats, GhostBenchmarkData } from '@/lib/types';
 import QuestionFront from './QuestionFront';
 import AnswerBack from './AnswerBack';
 import useSound from 'use-sound';
+import { Button } from '@heizdoobert/quickquiz-ui';
 
 import { Rocket, PlusCircle } from 'lucide-react';
 
@@ -28,6 +29,8 @@ interface QuizCardProps {
   onOpenDispute?: () => void;
   isUnlocked?: boolean;
   onUnlock?: () => void;
+  ghostBenchmark?: GhostBenchmarkData;
+  onRemix?: (remixData: { pin: string; questions: string[] }) => void;
 }
 
 export default function QuizCard({
@@ -49,7 +52,10 @@ export default function QuizCard({
   onOpenDispute,
   isUnlocked = true,
   onUnlock,
+  ghostBenchmark,
+  onRemix,
 }: QuizCardProps) {
+  const shouldReduceMotion = useReducedMotion();
   const [playFlip] = useSound('/sounds/flip.mp3', { volume: 0.5 });
   const [playCorrect] = useSound('/sounds/correct.mp3', { volume: 0.6 });
   const [playWrong] = useSound('/sounds/wrong.mp3', { volume: 0.5 });
@@ -62,20 +68,22 @@ export default function QuizCard({
       if (result) {
         if (result.isCorrect) {
           setTimeout(playCorrect, 300); // Slight delay for the flip animation
-          import('canvas-confetti').then(({ default: confetti }) => {
-            confetti({
-              particleCount: 80,
-              spread: 70,
-              origin: { y: 0.6 },
-              colors: ['#FF6B00', '#FFA500', '#FFD166', '#FFFFFF', '#D44800'],
+          if (!shouldReduceMotion) {
+            import('canvas-confetti').then(({ default: confetti }) => {
+              confetti({
+                particleCount: 80,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#FF6B00', '#FFA500', '#FFD166', '#FFFFFF', '#D44800'],
+              });
             });
-          });
+          }
         } else {
           setTimeout(playWrong, 300);
         }
       }
     }
-  }, [isFlipped, result, playFlip, playCorrect, playWrong]);
+  }, [isFlipped, result, playFlip, playCorrect, playWrong, shouldReduceMotion]);
 
   // Empty state when no question is available
   if (!question) {
@@ -86,28 +94,36 @@ export default function QuizCard({
         <p className="text-sm text-slate-300 max-w-md mb-6">
           Be the first to contribute! Add your own custom questions to kick off the trivia session.
         </p>
-        <button
-          type="button"
+        <Button
+          variant="primary"
+          size="lg"
           onClick={onAddQuestionClick}
-          className="inline-flex items-center gap-2 px-6 py-3 bg-linear-to-r from-bright-orange via-vivid-orange to-deep-orange hover:opacity-95 active:scale-95 text-white font-black font-heading rounded-xl shadow-lg shadow-vivid-orange/30 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-orange focus-visible:ring-offset-2 focus-visible:ring-offset-cyber-violet"
+          icon={<PlusCircle className="w-4 h-4" />}
+          className="font-black font-heading shadow-lg shadow-vivid-orange/30"
         >
-          <PlusCircle className="w-4 h-4" /> Add First Question
-        </button>
+          Add First Question
+        </Button>
       </div>
     );
   }
 
   return (
-    <div className="relative w-full perspective-1000">
+    <div className={`relative w-full ${shouldReduceMotion ? '' : 'perspective-1000'}`}>
       {/* Both faces share one grid cell, so the card grows to the taller face */}
       <motion.div
-        className="grid w-full min-h-115 transform-style-3d"
-        animate={{ rotateY: isFlipped ? 180 : 0 }}
-        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+        className={`grid w-full min-h-115 ${shouldReduceMotion ? '' : 'transform-style-3d'}`}
+        animate={shouldReduceMotion ? { opacity: 1 } : { rotateY: isFlipped ? 180 : 0 }}
+        transition={shouldReduceMotion ? { duration: 0.15 } : { type: 'spring', stiffness: 300, damping: 30 }}
       >
         {/* Front Face; inert hides the turned-away face from mouse, keyboard and screen readers */}
         <div
-          className="col-start-1 row-start-1 backface-hidden"
+          className={`col-start-1 row-start-1 ${
+            shouldReduceMotion
+              ? isFlipped
+                ? 'opacity-0 pointer-events-none'
+                : 'opacity-100 transition-opacity duration-150'
+              : 'backface-hidden'
+          }`}
           data-testid="quiz-card-front"
           inert={isFlipped}
         >
@@ -129,7 +145,17 @@ export default function QuizCard({
         </div>
 
         {/* Back Face */}
-        <div className="col-start-1 row-start-1 backface-hidden rotate-y-180" inert={!isFlipped}>
+        <div
+          className={`col-start-1 row-start-1 ${
+            shouldReduceMotion
+              ? !isFlipped
+                ? 'opacity-0 pointer-events-none'
+                : 'opacity-100 transition-opacity duration-150'
+              : 'backface-hidden rotate-y-180'
+          }`}
+          data-testid="quiz-card-back"
+          inert={!isFlipped}
+        >
           {result && (
             <AnswerBack
               question={question}
@@ -137,6 +163,8 @@ export default function QuizCard({
               stats={stats}
               onNext={onNextQuestion}
               onOpenDispute={onOpenDispute}
+              ghostBenchmark={ghostBenchmark}
+              onRemix={onRemix}
             />
           )}
         </div>

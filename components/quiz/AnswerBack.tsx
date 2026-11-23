@@ -1,11 +1,12 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
-import { AnswerSubmissionResult, ClientQuestion, UserStats } from '@/lib/types';
+import { AnswerSubmissionResult, ClientQuestion, UserStats, GhostBenchmarkData } from '@/lib/types';
 import { ArrowRight, CheckCircle2, XCircle, Flag } from 'lucide-react';
+import { Button } from '@heizdoobert/quickquiz-ui';
 import { CommunityDiscussion } from './CommunityDiscussion';
 import { SocialShare } from '../community/SocialShare';
+import RemixChallengeCard from './RemixChallengeCard';
 
 interface AnswerBackProps {
   question: ClientQuestion;
@@ -13,6 +14,8 @@ interface AnswerBackProps {
   stats?: UserStats;
   onNext: () => void;
   onOpenDispute?: () => void;
+  ghostBenchmark?: GhostBenchmarkData;
+  onRemix?: (remixData: { pin: string; questions: string[] }) => void;
 }
 
 export default function AnswerBack({
@@ -21,6 +24,8 @@ export default function AnswerBack({
   stats,
   onNext,
   onOpenDispute,
+  ghostBenchmark,
+  onRemix,
 }: AnswerBackProps) {
   const letters = ['A', 'B', 'C', 'D'];
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -39,13 +44,13 @@ export default function AnswerBack({
     error: 'Not saved — something went wrong, try again.',
   };
 
-  // Advance to next question on Enter or Space
+  // Advance to next question on Enter
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
       if (target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA' || target?.isContentEditable || target?.tagName === 'BUTTON') return;
 
-      if (e.key === 'Enter' || e.key === ' ') {
+      if (e.key === 'Enter') {
         e.preventDefault();
         onNext();
       }
@@ -55,14 +60,18 @@ export default function AnswerBack({
   }, [onNext]);
 
   return (
-    <div className="flex flex-col h-full justify-between p-6 sm:p-8 glass glass-border glass-edge rounded-3xl shadow-2xl">
+    <div
+      data-testid="answer-back"
+      className="flex flex-col h-full justify-between p-6 sm:p-8 glass glass-border glass-edge rounded-3xl shadow-2xl"
+    >
       {/* Top Banner */}
       <div
         role="status"
+        aria-live="polite"
         className={`flex items-center gap-3.5 p-4 rounded-2xl border ${
           result.isCorrect
-            ? 'bg-neo-mint/10 border-neo-mint/40 text-neo-mint'
-            : 'bg-pop-coral/10 border-pop-coral/40 text-pop-coral'
+            ? 'bg-neo-mint/15 border-neo-mint/50 text-neo-mint shadow-[0_0_15px_rgba(0,245,212,0.15)]'
+            : 'bg-pop-coral/15 border-pop-coral/50 text-pop-coral shadow-[0_0_15px_rgba(255,71,87,0.15)]'
         }`}
       >
         {result.isCorrect ? (
@@ -85,7 +94,7 @@ export default function AnswerBack({
       </div>
 
       {/* Answer & Explanation Box */}
-      <div className="my-6 p-5 rounded-2xl bg-deep-space/80 border border-cyber-border space-y-3">
+      <div className="my-6 p-5 rounded-2xl bg-deep-space/90 border border-cyber-border space-y-3">
         <div>
           <span className="text-xs font-bold font-heading text-slate-400 uppercase tracking-wider">
             Correct Answer:
@@ -109,6 +118,18 @@ export default function AnswerBack({
 
       <CommunityDiscussion questionId={question.id} />
 
+      {/* Ghost Duel & Remix Challenge Card */}
+      {ghostBenchmark && (
+        <div className="my-4">
+          <RemixChallengeCard
+            pin={ghostBenchmark.pin}
+            ghostName={ghostBenchmark.ghostName || ghostBenchmark.creatorName}
+            outcome={ghostBenchmark.outcome}
+            onRemix={onRemix}
+          />
+        </div>
+      )}
+
       {/* Next Button & Dispute Footer */}
       <div className="pt-4 border-t border-cyber-border">
         <div className="flex items-center justify-between mb-4">
@@ -126,18 +147,21 @@ export default function AnswerBack({
             <div />
           )}
 
-          <motion.button
+          <Button
             ref={nextRef}
-            type="button"
+            variant="primary"
+            size="lg"
             onClick={onNext}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            transition={{ type: 'spring', stiffness: 450, damping: 25 }}
-            className="flex items-center gap-2 px-6 py-3 bg-linear-to-r from-bright-orange via-vivid-orange to-deep-orange hover:opacity-95 text-white font-black font-heading rounded-xl text-sm cursor-pointer group shadow-lg shadow-vivid-orange/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-orange focus-visible:ring-offset-2 focus-visible:ring-offset-cyber-violet"
+            iconRight={<ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />}
+            className="font-heading font-black text-sm uppercase tracking-wider shadow-lg shadow-vivid-orange/30 group"
           >
-            <span>Next Question</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </motion.button>
+            <span className="flex items-center gap-2">
+              <span>Next Question</span>
+              <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono bg-black/25 text-white/90 rounded border border-white/20">
+                Enter ↵
+              </kbd>
+            </span>
+          </Button>
         </div>
         
         {stats && (

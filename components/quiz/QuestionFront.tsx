@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ClientQuestion } from '@/lib/types';
 import { useQuestionFront } from '@/hooks/quiz/use-question-front';
 import { Timer, Settings2, Sparkles, FastForward, Loader2, Users, ShieldCheck, ExternalLink, Rocket } from 'lucide-react';
@@ -37,6 +37,7 @@ export default function QuestionFront({
   isUnlocked = true,
   onUnlock,
 }: QuestionFrontProps) {
+  const shouldReduceMotion = useReducedMotion();
   const { clickedIdx, getCategoryBadge, handleOptionClick } = useQuestionFront({
     questionId: question.id,
     optionsLength: question.options.length,
@@ -75,11 +76,19 @@ export default function QuestionFront({
         </div>
 
         {/* Timer Badge */}
-        <div className="flex items-center gap-1.5 px-3 py-1 bg-deep-space/80 border border-cyber-border rounded-full shadow-inner select-none">
+        <div
+          role="timer"
+          aria-label={`Time remaining: ${Math.max(0, timeLeft)} seconds`}
+          className={`flex items-center gap-1.5 px-3 py-1 border rounded-full shadow-inner select-none transition-colors ${
+            timeLeft <= 5
+              ? 'text-pop-coral border-pop-coral/70 bg-pop-coral/15 shadow-[0_0_12px_rgba(255,71,87,0.3)] animate-pulse'
+              : 'bg-deep-space/80 border-cyber-border text-slate-200'
+          }`}
+        >
           <Timer className={`w-3.5 h-3.5 ${timeLeft <= 5 ? 'text-pop-coral' : 'text-electric-indigo'}`} />
           <span
-            className={`font-heading text-xs font-bold tracking-wider tabular-nums ${
-              timeLeft <= 5 ? 'text-pop-coral animate-pulse font-black' : 'text-slate-200'
+            className={`font-heading text-xs tracking-wider tabular-nums ${
+              timeLeft <= 5 ? 'text-pop-coral font-black' : 'text-slate-200 font-bold'
             }`}
           >
             {Math.floor(timeLeft / 60)
@@ -145,8 +154,8 @@ export default function QuestionFront({
 
           <motion.button
             type="button"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
+            whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 400, damping: 20 }}
             onClick={onUnlock}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-base font-black font-heading rounded-2xl bg-linear-to-r from-bright-orange via-vivid-orange to-deep-orange hover:opacity-95 text-white cursor-pointer shadow-lg shadow-vivid-orange/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-orange"
@@ -165,7 +174,7 @@ export default function QuestionFront({
           {question.options.map((opt, idx) => {
             const isEliminated = eliminatedIndices.includes(idx);
             const isClicked = clickedIdx === idx;
-            const letter = ['A', 'B', 'C', 'D'][idx];
+            const letter = String.fromCharCode(65 + idx);
 
             return (
               <motion.button
@@ -175,22 +184,32 @@ export default function QuestionFront({
                 aria-checked={isClicked}
                 disabled={isEliminated || isSubmitting}
                 onClick={() => handleOptionClick(idx)}
-                whileHover={isEliminated || isSubmitting ? {} : { scale: 1.015, filter: 'brightness(1.08)' }}
-                whileTap={isEliminated || isSubmitting ? {} : { scale: 0.97 }}
+                whileHover={
+                  shouldReduceMotion || isEliminated || isSubmitting
+                    ? undefined
+                    : { scale: 1.015, filter: 'brightness(1.08)' }
+                }
+                whileTap={
+                  shouldReduceMotion || isEliminated || isSubmitting
+                    ? undefined
+                    : { scale: 0.97 }
+                }
                 transition={{ type: 'spring', stiffness: 450, damping: 25 }}
-                className={`flex items-center gap-3.5 p-4 rounded-2xl border text-left transition-[color,background-color,border-color,opacity,box-shadow] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-orange ${
+                className={`flex items-center gap-3.5 p-4 rounded-2xl border text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright-orange ${
                   isEliminated
-                    ? 'opacity-20 bg-deep-space border-[#1C1E3A] cursor-not-allowed pointer-events-none'
+                    ? 'opacity-20 bg-deep-space border-cyber-border/40 cursor-not-allowed pointer-events-none line-through'
                     : isClicked && isSubmitting
-                    ? 'bg-vivid-orange text-white border-bright-orange ring-2 ring-bright-orange shadow-lg shadow-vivid-orange/30 cursor-wait'
+                    ? 'bg-linear-to-r from-bright-orange via-vivid-orange to-deep-orange text-white border-bright-orange ring-2 ring-bright-orange shadow-[0_0_18px_rgba(255,107,0,0.5)] cursor-wait'
                     : isSubmitting
                     ? 'bg-[#131428]/60 border-cyber-border/60 opacity-60 cursor-not-allowed'
-                    : 'bg-[#131428]/80 border-cyber-border hover:border-vivid-orange hover:bg-vivid-orange/15 cursor-pointer'
+                    : 'bg-[#131428]/80 border-cyber-border hover:border-vivid-orange/70 hover:bg-vivid-orange/10 hover:shadow-[0_0_12px_rgba(255,107,0,0.25)] text-slate-200 transition-all cursor-pointer'
                 }`}
               >
                 <span className={`w-8 h-8 flex items-center justify-center rounded-xl border text-xs font-black font-heading transition-all shrink-0 ${
                   isClicked && isSubmitting
                     ? 'bg-white/20 border-white text-white'
+                    : isEliminated
+                    ? 'bg-deep-space border-cyber-border/40 text-slate-500'
                     : 'bg-cyber-violet border-cyber-border text-slate-300 group-hover:bg-vivid-orange group-hover:text-white group-hover:border-bright-orange'
                 }`}>
                   {isClicked && isSubmitting ? (
@@ -199,7 +218,13 @@ export default function QuestionFront({
                     letter
                   )}
                 </span>
-                <span className="text-sm font-medium text-slate-200 group-hover:text-white transition-colors">
+                <span className={`text-sm font-medium transition-colors ${
+                  isClicked && isSubmitting
+                    ? 'text-white font-bold'
+                    : isEliminated
+                    ? 'text-slate-500 line-through'
+                    : 'text-slate-200 group-hover:text-white'
+                }`}>
                   {opt}
                 </span>
               </motion.button>

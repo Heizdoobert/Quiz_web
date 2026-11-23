@@ -8,3 +8,25 @@ export type AnswerSubmissionResult = any;
 export type Question = any;
 export type SearchResult = any;
 export type LeaderboardEntry = any;
+
+export interface GhostBenchmarkData {
+  id?: string;
+  pin?: string;
+  ghostName?: string;
+  creatorName?: string;
+  playerName?: string;
+  ghostTimeMs?: number;
+  playerTimeMs?: number;
+  splitDeltaMs?: number;
+  splitDeltaSeconds?: number;
+  currentQuestion?: number;
+  totalQuestions?: number;
+  outcome?: 'won' | 'lost' | 'tied';
+  questions?: Array<{
+    id?: string;
+    question: string;
+    options: string[];
+    correctIndex?: number;
+  }>;
+}
+

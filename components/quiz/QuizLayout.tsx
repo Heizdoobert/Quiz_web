@@ -1,12 +1,13 @@
 'use client';
 
 import React from 'react';
-import { ClientQuestion, LeaderboardEntry } from '@/lib/types';
+import { ClientQuestion, LeaderboardEntry, GhostBenchmarkData } from '@/lib/types';
 import { useQuizLogic } from '@/hooks/quiz/use-quiz-logic';
 import { useSession } from '@/hooks/shared/use-session';
 import Header from '../layout/Header';
 import CategoryBar from './CategoryBar';
 import QuizCard from './QuizCard';
+import GhostDuelBar from './GhostDuelBar';
 import Sidebar from '../layout/Sidebar';
 import LeaderboardPanel from '../leaderboard/LeaderboardPanel';
 import QuestionForm from './QuestionForm';
@@ -20,6 +21,8 @@ interface QuizLayoutProps {
   initialLeaderboard?: LeaderboardEntry[];
   initialCategory?: string;
   hero?: React.ReactNode;
+  ghostBenchmark?: GhostBenchmarkData;
+  onRemix?: (remixData: { pin: string; questions: string[] }) => void;
 }
 
 export default function QuizLayout({
@@ -27,6 +30,8 @@ export default function QuizLayout({
   initialLeaderboard = [],
   initialCategory,
   hero,
+  ghostBenchmark,
+  onRemix,
 }: QuizLayoutProps = {}) {
   const {
     selectedCategory,
@@ -87,6 +92,9 @@ export default function QuizLayout({
 
             {/* Center Column: Quiz Card & Custom Question Form (6 cols) */}
             <div id="quiz-card" className="lg:col-span-6 w-full flex flex-col items-center order-1 lg:order-2 space-y-4">
+              {ghostBenchmark && (
+                <GhostDuelBar {...ghostBenchmark} />
+              )}
               <CategoryBar
                 selectedCategory={selectedCategory}
                 onSelectCategory={handleSelectCategory}
@@ -97,6 +105,7 @@ export default function QuizLayout({
                 timeLeft={timeLeft}
                 result={result}
                 stats={stats}
+                ghostBenchmark={ghostBenchmark}
                 onSelectAnswer={handleAnswerSubmit}
                 onNextQuestion={loadNextQuestion}
                 onOpenTimerSettings={() => openModal('timer')}
@@ -113,6 +122,7 @@ export default function QuizLayout({
                 onOpenDispute={account ? () => openModal('dispute') : undefined}
                 isUnlocked={isUnlocked}
                 onUnlock={handleUnlock}
+                onRemix={onRemix}
               />
 
               <div id="custom-form" className="w-full mt-4">
