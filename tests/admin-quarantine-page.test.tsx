@@ -8,7 +8,7 @@ import { listQuarantineAction, resolveQuarantineAction } from '@/lib/actions/adm
 import type { QuarantinedQuestion } from '@/lib/db/questions';
 
 vi.mock('@/lib/services/auth/authorize', () => ({ authorize: vi.fn() }));
-vi.mock('@/lib/services/moderation/moderation', () => ({ listQuarantinedQuestions: vi.fn() }));
+vi.mock('@/lib/services/moderation/moderation', () => ({ listQuarantinedQuestions: vi.fn(), resolveQuestionDispute: vi.fn() }));
 vi.mock('@/lib/actions/admin-actions', () => ({ listQuarantineAction: vi.fn(), resolveQuarantineAction: vi.fn() }));
 
 const q = (id: string, prompt: string): QuarantinedQuestion => ({

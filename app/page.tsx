@@ -1,5 +1,6 @@
 import QuizLayout from '@/components/quiz/QuizLayout';
 import { fetchRandomQuestion, getGlobalLeaderboard } from '@/lib/actions/quiz';
+import HomeHero from '@/components/home/HomeHero';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -59,6 +60,7 @@ export default async function Home({
         initialQuestion={initialQuestion}
         initialLeaderboard={initialLeaderboard}
         initialCategory={category}
+        hero={<HomeHero />}
       />
     </main>
   );

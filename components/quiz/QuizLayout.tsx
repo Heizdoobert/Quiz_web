@@ -19,12 +19,14 @@ interface QuizLayoutProps {
   initialQuestion?: ClientQuestion | null;
   initialLeaderboard?: LeaderboardEntry[];
   initialCategory?: string;
+  hero?: React.ReactNode;
 }
 
 export default function QuizLayout({
   initialQuestion = null,
   initialLeaderboard = [],
   initialCategory,
+  hero,
 }: QuizLayoutProps = {}) {
   const {
     selectedCategory,
@@ -63,11 +65,12 @@ export default function QuizLayout({
 
   return (
     <>
-      <Header onOpenProfile={() => openModal('profile')} />
-      <div className={`w-full flex justify-center pt-6 px-4 transition-[padding] duration-300 ${showStickyAd ? 'pb-[calc(70px+env(safe-area-inset-bottom))] sm:pb-21' : 'pb-6'}`}>
+      <Header onOpenProfile={() => openModal('profile')} streak={stats?.streak ?? 0} />
+      <div className={`w-full flex justify-center pt-4 sm:pt-6 px-4 transition-[padding] duration-300 ${showStickyAd ? 'pb-[calc(70px+env(safe-area-inset-bottom))] sm:pb-21' : 'pb-6'}`}>
       <div className="w-full max-w-385 flex gap-6 justify-center items-start">
         {/* Center Main Content Area */}
         <div className="flex-1 max-w-6xl w-full flex flex-col items-center">
+          {hero}
           {/* Top Banner Ad */}
           <AdZone variant="banner" slot="top-banner" />
 
@@ -83,7 +86,7 @@ export default function QuizLayout({
             </div>
 
             {/* Center Column: Quiz Card & Custom Question Form (6 cols) */}
-            <div className="lg:col-span-6 w-full flex flex-col items-center order-1 lg:order-2 space-y-4">
+            <div id="quiz-card" className="lg:col-span-6 w-full flex flex-col items-center order-1 lg:order-2 space-y-4">
               <CategoryBar
                 selectedCategory={selectedCategory}
                 onSelectCategory={handleSelectCategory}
@@ -133,7 +136,7 @@ export default function QuizLayout({
             </div>
 
             {/* Right Column: Leaderboards (3 cols) */}
-            <div className="lg:col-span-3 w-full order-3">
+            <div id="leaderboard" className="lg:col-span-3 w-full order-3">
               <LeaderboardPanel
                 globalEntries={globalLeaderboard}
                 groupEntries={groupLeaderboard}

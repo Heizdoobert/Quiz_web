@@ -2,6 +2,11 @@ import { defineConfig, configDefaults } from 'vitest/config';
 import path from 'path';
 
 export default defineConfig({
+  css: {
+    postcss: {
+      plugins: [],
+    },
+  },
   plugins: [],
   resolve: {
     alias: {

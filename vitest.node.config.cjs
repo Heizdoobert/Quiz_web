@@ -1,3 +1,7 @@
+if (typeof Iterator === 'undefined') {
+  globalThis.Iterator = class Iterator {};
+}
+
 const path = require('node:path');
 
 module.exports = {

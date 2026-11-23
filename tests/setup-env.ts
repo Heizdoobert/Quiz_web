@@ -1,3 +1,11 @@
+if (typeof (globalThis as any).Iterator === 'undefined' || !(globalThis as any).Iterator.prototype?.[Symbol.iterator]) {
+  (globalThis as any).Iterator = class Iterator {
+    [Symbol.iterator]() {
+      return this;
+    }
+  };
+}
+
 process.env.SUPABASE_URL = 'https://test.supabase.co';
 process.env.SUPABASE_PUBLISHABLE_KEY = 'test_pub_key';
 process.env.SUPABASE_SECRET_KEY = 'test_secret_key';

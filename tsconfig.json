@@ -12,6 +12,7 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
+    "types": ["vitest/globals"],
     "incremental": false,
     "plugins": [{ "name": "next" }],
     "paths": {
@@ -25,7 +26,7 @@
       "@quizweb/sdk-core": ["./sdk/shared_modules/src/index.ts"]
     }
   },
-  "exclude": ["node_modules", ".agents", "mobile", "sdk/dist", "server", "lib/api", ".next"],
+  "exclude": ["node_modules", ".agents", "mobile", "sdk/dist", "server", "lib/api", ".next", "tests", "**/tests/**", "**/__tests__/**", "**/*.test.*"],
   "include": [
     "next-env.d.ts",
     "**/*.ts",

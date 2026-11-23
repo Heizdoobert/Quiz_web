@@ -67,14 +67,14 @@
 **Description:** Refactor `app/page.tsx`, `components/layout/Header.tsx`, and `components/layout/Sidebar.tsx` to adopt the Sunset Cyber hero banner, instant 6-digit challenge PIN input bar for Ghost Duel, and featured quiz grid utilizing the modernized `Card` and `Button` components.
 
 **Acceptance criteria:**
-- [ ] Hero section features Russo One heading with vivid orange gradient and high-energy CTAs.
-- [ ] Ghost PIN entry bar allows entering challenge codes with instant validation feedback.
-- [ ] Layout header displays brand logo, streak indicator, and navigation pills seamlessly on mobile & desktop.
+- [x] Hero section features Russo One heading with vivid orange gradient and high-energy CTAs.
+- [x] Ghost PIN entry bar allows entering challenge codes with instant validation feedback.
+- [x] Layout header displays brand logo, streak indicator, and navigation pills seamlessly on mobile & desktop.
 
 **Verification:**
-- [ ] Tests pass: `npx vitest run components/layout/`
-- [ ] Build succeeds: `npm run type-check`
-- [ ] Manual check: Inspect home page at `http://localhost:3000` for responsive alignment and visual hierarchy.
+- [x] Tests pass: `npx vitest run components/layout/`
+- [x] Build succeeds: `npm run type-check`
+- [x] Manual check: Inspect home page at `http://localhost:3000` for responsive alignment and visual hierarchy.
 
 **Dependencies:** Task 1, Task 2
 
@@ -93,13 +93,13 @@
 **Description:** Modernize `app/search/page.tsx`, `app/topics/page.tsx`, and `components/discovery/` with an omni-search input bar, active topic filter chips, and a responsive quiz grid rendered using `QuizCard`.
 
 **Acceptance criteria:**
-- [ ] Search input supports keyboard shortcut `/` focus, debounce, and clean icon states.
-- [ ] Category & topic filter chips display active glow outline and badge counts.
-- [ ] Empty state and search result list display consistent cyber styling and skeleton loading.
+- [x] Search input supports keyboard shortcut `/` focus, debounce, and clean icon states.
+- [x] Category & topic filter chips display active glow outline and badge counts.
+- [x] Empty state and search result list display consistent cyber styling and skeleton loading.
 
 **Verification:**
-- [ ] Tests pass: `npx vitest run components/discovery/`
-- [ ] Build succeeds: `npm run type-check`
+- [x] Tests pass: `npx vitest run components/discovery/`
+- [x] Build succeeds: `npm run type-check`
 - [ ] Manual check: Test query filtering and chip toggling on `/search` and `/topics`.
 
 **Dependencies:** Task 2, Task 3

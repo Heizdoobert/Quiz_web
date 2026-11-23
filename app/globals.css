@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Russo+One&display=swap');
 @import "tailwindcss";
 @import "./tokens.css";
 
@@ -32,6 +33,7 @@
 }
 
 @theme {
+  --font-russo: 'Russo One', sans-serif;
   --font-heading: var(--font-jetbrains-mono), ui-monospace, monospace;
   --font-sans: Calibri, 'Segoe UI', system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
@@ -69,6 +71,11 @@ body {
 
 .font-heading {
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  letter-spacing: 0.02em;
+}
+
+.font-russo {
+  font-family: 'Russo One', var(--font-heading), sans-serif;
   letter-spacing: 0.02em;
 }
 

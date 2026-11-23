@@ -26,12 +26,12 @@ export default function SystemCard({ system, canControl, onAction }: Props) {
           <CardTitle as="h2">{system.name}</CardTitle>
           <div className="flex items-center gap-2">
             <span
+              aria-hidden="true"
               className={`inline-block w-2.5 h-2.5 rounded-full transition-all duration-300 ${
                 isHealthy
                   ? 'bg-[#00FFCC] shadow-[0_0_8px_rgba(0,255,204,0.6)]'
                   : 'bg-[#FF4757] shadow-[0_0_8px_rgba(255,71,87,0.6)]'
               }`}
-              aria-label={isHealthy ? 'Healthy' : 'Unhealthy'}
             />
             <span className="text-xs font-medium text-[#94A3B8]">
               {isHealthy ? 'Healthy' : 'Degraded'}
