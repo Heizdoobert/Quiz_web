@@ -1,7 +1,13 @@
 import React, { forwardRef } from 'react';
 import './Card.css';
 
-export type CardVariant = 'default' | 'bordered' | 'flat';
+export type CardVariant =
+  | 'default'
+  | 'bordered'
+  | 'flat'
+  | 'interactive'
+  | 'glass'
+  | 'elevated';
 export type CardPadding = 'none' | 'sm' | 'md' | 'lg';
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {

@@ -1,8 +1,17 @@
 import React, { forwardRef } from 'react';
 import './Button.css';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
-export type ButtonSize = 'sm' | 'md' | 'lg';
+export type ButtonVariant =
+  | 'primary'
+  | 'secondary'
+  | 'outline'
+  | 'outline-glow'
+  | 'ghost'
+  | 'danger'
+  | 'destructive'
+  | 'cyber-accent';
+
+export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -32,6 +41,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       'qq-btn',
       `qq-btn--${variant}`,
       `qq-btn--${size}`,
+      loading ? 'qq-btn--loading' : '',
       className,
     ]
       .filter(Boolean)

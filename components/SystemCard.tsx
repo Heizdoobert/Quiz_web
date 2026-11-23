@@ -1,4 +1,13 @@
 import React from 'react';
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+  Button,
+} from '@heizdoobert/quickquiz-ui';
 import { System } from '@/lib/supabaseClient';
 
 type Props = {
@@ -8,31 +17,53 @@ type Props = {
 };
 
 export default function SystemCard({ system, canControl, onAction }: Props) {
-  const statusColor = system.status?.healthy ? 'bg-green-500' : 'bg-red-500';
+  const isHealthy = Boolean(system.status?.healthy);
+
   return (
-    <div className="border rounded-lg p-4 shadow-sm w-full max-w-md mb-4">
-      <h2 className="text-xl font-semibold mb-2">{system.name}</h2>
-      <p className="text-sm text-gray-600 mb-2">Type: {system.type}</p>
-      <div className="flex items-center mb-2">
-        <span className="mr-2 text-sm font-medium">Status:</span>
-        <span className={`inline-block w-3 h-3 rounded-full ${statusColor}`} />
-      </div>
+    <Card variant="interactive" padding="md" className="w-full max-w-md mb-4">
+      <CardHeader>
+        <div className="flex items-center justify-between">
+          <CardTitle as="h2">{system.name}</CardTitle>
+          <div className="flex items-center gap-2">
+            <span
+              className={`inline-block w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                isHealthy
+                  ? 'bg-[#00FFCC] shadow-[0_0_8px_rgba(0,255,204,0.6)]'
+                  : 'bg-[#FF4757] shadow-[0_0_8px_rgba(255,71,87,0.6)]'
+              }`}
+              aria-label={isHealthy ? 'Healthy' : 'Unhealthy'}
+            />
+            <span className="text-xs font-medium text-[#94A3B8]">
+              {isHealthy ? 'Healthy' : 'Degraded'}
+            </span>
+          </div>
+        </div>
+        <CardDescription>Type: {system.type}</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="flex items-center text-sm text-[#94A3B8]">
+          <span className="mr-2 font-medium text-[#F8FAFC]">Status:</span>
+          <span>{isHealthy ? 'Operational' : 'Action Required'}</span>
+        </div>
+      </CardContent>
       {canControl && (
-        <div className="flex space-x-2">
-          <button
-            className="px-3 py-1 bg-deepOrange text-white rounded"
+        <CardFooter className="flex space-x-2">
+          <Button
+            variant="primary"
+            size="sm"
             onClick={() => onAction('restart')}
           >
             Restart
-          </button>
-          <button
-            className="px-3 py-1 bg-blue-600 text-white rounded"
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
             onClick={() => onAction('stop')}
           >
             Stop
-          </button>
-        </div>
+          </Button>
+        </CardFooter>
       )}
-    </div>
+    </Card>
   );
 }
