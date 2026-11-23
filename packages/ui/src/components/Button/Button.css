@@ -28,7 +28,11 @@
   outline-offset: 2px;
 }
 
-.qq-btn:disabled,
+.qq-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .qq-btn--loading {
   opacity: 0.6;
   cursor: not-allowed;
@@ -212,5 +216,23 @@
 @keyframes qq-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Accessibility & Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .qq-btn {
+    transition: none !important;
+    transform: none !important;
+  }
+  .qq-btn:hover:not(:disabled),
+  .qq-btn:active:not(:disabled) {
+    transform: none !important;
+  }
+  .qq-btn__spinner {
+    animation-duration: 1.5s;
   }
 }

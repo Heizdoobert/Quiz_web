@@ -115,6 +115,17 @@ describe('Button Primitive (Sunset Cyber Design System)', () => {
     expect(screen.getByTestId('heart-icon')).toBeDefined();
   });
 
+  it('hides children in size="icon" when loading to prevent layout overflow', () => {
+    render(
+      <Button size="icon" loading aria-label="Loading Favorite">
+        <span data-testid="heart-icon">♥</span>
+      </Button>
+    );
+    expect(screen.queryByTestId('heart-icon')).toBeNull();
+    const button = screen.getByRole('button', { name: /loading favorite/i });
+    expect(button.querySelector('.qq-btn__spinner')).toBeDefined();
+  });
+
   it('correctly forwards ref to native HTMLButtonElement', () => {
     const ref = createRef<HTMLButtonElement>();
     render(<Button ref={ref}>Ref Button</Button>);

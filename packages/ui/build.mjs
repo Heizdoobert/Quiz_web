@@ -23,9 +23,18 @@ await esbuild.build({
   external: ['react', 'react-dom'],
 });
 
-// 3. Ensure styles.css exists (from extracted css or tokens.css fallback)
+// 3. Ensure styles.css includes both tokens and component styles
 try {
-  await fs.copyFile('src/styles/tokens.css', 'dist/styles.css');
+  let css = '';
+  try {
+    const tokens = await fs.readFile('src/styles/tokens.css', 'utf-8');
+    css += tokens + '\n';
+  } catch (e) {}
+  try {
+    const indexCss = await fs.readFile('dist/index.css', 'utf-8');
+    css += indexCss;
+  } catch (e) {}
+  await fs.writeFile('dist/styles.css', css.trim());
 } catch (e) {
   // Ignored if tokens already emitted
 }

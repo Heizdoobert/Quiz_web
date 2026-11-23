@@ -60,7 +60,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       >
         {loading && <span className="qq-btn__spinner" aria-hidden="true" />}
         {!loading && icon && <span className="qq-btn__icon" aria-hidden="true">{icon}</span>}
-        {children && <span>{children}</span>}
+        {!(loading && size === 'icon') && children && <span>{children}</span>}
         {!loading && iconRight && <span className="qq-btn__icon-right" aria-hidden="true">{iconRight}</span>}
       </button>
     );
