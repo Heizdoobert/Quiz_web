@@ -6,10 +6,24 @@ import { authorize } from '@/lib/services/auth/authorize';
 import { can, type Role } from '@/lib/services/rbac/rbac';
 
 vi.mock('@/lib/services/auth/authorize', () => ({ authorize: vi.fn() }));
+vi.mock('@/lib/services/reporting/system-report', () => ({
+  collectSystemMetrics: vi.fn().mockResolvedValue({
+    totalUsers: 100,
+    totalQuestions: 200,
+    dbStatus: 'healthy',
+  }),
+}));
+vi.mock('@/lib/services/moderation/moderation', () => ({
+  listQuarantinedQuestions: vi.fn().mockResolvedValue({
+    success: true,
+    data: { questions: [], limit: 50, offset: 0 },
+  }),
+}));
 vi.mock('next/navigation', () => ({
   redirect: (to: string) => {
     throw new Error(`REDIRECT ${to}`);
   },
+  usePathname: () => '/admin',
 }));
 
 const mockAuthorize = vi.mocked(authorize);
@@ -60,14 +74,19 @@ describe('admin layout', () => {
 
 describe('admin index', () => {
   it.each([
-    ['admin', '/admin/config'],
-    ['moderator', '/admin/quarantine'],
-  ] as const)('sends a %s to %s', async (role, target) => {
+    ['admin'],
+    ['moderator'],
+  ] as const)('renders dashboard for %s', async (role) => {
     signInAs(role);
-    await expect(AdminIndex()).rejects.toThrow(`REDIRECT ${target}`);
+    render(await AdminIndex());
+    expect(screen.getByText('ADMIN DASHBOARD')).toBeTruthy();
+    expect(screen.getByText('Total Users')).toBeTruthy();
+    expect(screen.getByText('Total Questions')).toBeTruthy();
+    expect(screen.getByText('Pending Reports')).toBeTruthy();
+    expect(screen.getByText('Quarantined Items')).toBeTruthy();
   });
 
-  it('does not redirect a user or a guest', async () => {
+  it('does not grant access to a user or a guest', async () => {
     signInAs('user');
     render(await AdminIndex());
     expect(screen.getByRole('alert')).toBeTruthy();
