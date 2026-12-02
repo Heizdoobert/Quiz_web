@@ -2,11 +2,12 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { AlertCircle, Loader2, Trash2 } from 'lucide-react';
+import { AlertCircle, Trash2, ShieldAlert } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
 import { deleteMyAccount } from '@/lib/actions/users';
 import { useSession } from '@/hooks/shared/use-session';
 import { logger } from '@/lib/logger';
+import { Button } from '@heizdoobert/quickquiz-ui';
 
 const CONFIRM_WORD = 'DELETE';
 
@@ -39,81 +40,111 @@ export default function DeleteAccount() {
       setError(res.error);
     } catch (err) {
       logger.error('delete_account_failed', err);
-      setError('Could not delete your account. Try again.');
+      setError('Không thể xóa tài khoản lúc này. Vui lòng thử lại sau.');
     }
     setBusy(false);
   };
 
   return (
-    <section aria-labelledby="danger-zone-heading" className="mt-12 pt-6 border-t border-pop-coral/30">
-      <h2 id="danger-zone-heading" className="text-sm font-heading font-bold uppercase tracking-wider text-pop-coral">
-        Delete account
-      </h2>
-      <p className="text-slate-400 text-sm mt-2 max-w-md leading-relaxed">
-        Permanently remove your account and everything tied to it. Back up your data first if you want a copy.
+    <div
+      role="region"
+      aria-labelledby="danger-zone-heading"
+      className="mt-8 rounded-2xl border border-pop-coral/40 bg-pop-coral/5 p-6 backdrop-blur-sm"
+    >
+      <div className="flex items-center gap-2.5 text-pop-coral mb-2">
+        <ShieldAlert className="w-5 h-5 shrink-0" aria-hidden="true" />
+        <h2 id="danger-zone-heading" className="text-base font-heading font-bold uppercase tracking-wider text-pop-coral">
+          Vùng Nguy Hiểm: Xóa Tài Khoản
+        </h2>
+      </div>
+
+      <p className="text-slate-300 text-sm max-w-xl leading-relaxed">
+        Xóa vĩnh viễn tài khoản của bạn và toàn bộ dữ liệu đi kèm bao gồm điểm số, chuỗi thắng và các câu hỏi đã tạo. Hành động này không thể hoàn tác. Vui lòng sao lưu dữ liệu trước khi xóa.
       </p>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="mt-4 flex items-center gap-2 px-4 py-2.5 rounded-xl font-heading font-bold text-xs border border-pop-coral/50 text-pop-coral hover:bg-pop-coral/10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pop-coral"
-      >
-        <Trash2 className="w-4 h-4" aria-hidden="true" />
-        Delete account
-      </button>
+
+      <div className="mt-5">
+        <Button
+          type="button"
+          variant="destructive"
+          size="md"
+          onClick={() => setOpen(true)}
+          icon={<Trash2 className="w-4 h-4" aria-hidden="true" />}
+          className="cursor-pointer active:scale-95 shadow-[0_0_12px_rgba(255,71,87,0.3)]"
+          aria-label="Mở hộp thoại xác nhận xóa tài khoản"
+        >
+          Xóa Tài Khoản
+        </Button>
+      </div>
 
       <Modal
         isOpen={open}
         onClose={close}
-        title="Delete your account?"
+        title="Xác Nhận Xóa Tài Khoản?"
         icon={<Trash2 className="w-5 h-5 text-pop-coral" />}
         footer={
-          <>
-            <button
+          <div className="flex items-center justify-end gap-3 w-full">
+            <Button
               type="button"
+              variant="ghost"
+              size="md"
               onClick={close}
               disabled={busy}
-              className="px-4 py-2 rounded-xl text-xs font-heading font-bold text-slate-300 hover:text-white cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neo-mint"
+              className="cursor-pointer"
             >
-              Cancel
-            </button>
-            <button
+              Hủy Bỏ
+            </Button>
+            <Button
               type="button"
+              variant="destructive"
+              size="md"
               onClick={confirm}
               disabled={busy || typed !== CONFIRM_WORD}
-              aria-busy={busy}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-heading font-bold bg-pop-coral text-deep-space cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pop-coral"
+              loading={busy}
+              icon={<Trash2 className="w-4 h-4" aria-hidden="true" />}
+              className="cursor-pointer"
+              aria-label="Xác nhận xóa tài khoản vĩnh viễn"
             >
-              {busy && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
-              Delete my account
-            </button>
-          </>
+              Xác Nhận Xóa
+            </Button>
+          </div>
         }
       >
-        <p className="text-sm text-slate-300 leading-relaxed">This cannot be undone. It removes:</p>
-        <ul className="list-disc pl-5 mt-2 text-sm text-slate-300 space-y-1">
-          <li>your sign-in (email and password) and profile</li>
-          <li>your answers, scores and stats</li>
-          <li>the questions you wrote, and the ratings, comments and answers other players left on them</li>
-          <li>groups you own, with their members and leaderboards</li>
-        </ul>
-        <label htmlFor="delete-confirm" className="block mt-5 text-xs font-heading font-bold text-slate-300">
-          Type {CONFIRM_WORD} to confirm
-        </label>
-        <input
-          id="delete-confirm"
-          value={typed}
-          onChange={(e) => setTyped(e.target.value)}
-          autoComplete="off"
-          spellCheck={false}
-          className="mt-2 w-full rounded-xl bg-deep-space border border-cyber-border px-3 py-2 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pop-coral"
-        />
-        {error && (
-          <div role="alert" className="mt-4 flex items-center gap-2 text-sm text-pop-coral">
-            <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>{error}</span>
+        <div className="space-y-4">
+          <p className="text-sm text-slate-300 leading-relaxed font-medium">
+            Hành động này <strong className="text-pop-coral">không thể khôi phục</strong>. Toàn bộ dữ liệu sau đây sẽ bị xóa hoàn toàn khỏi hệ thống:
+          </p>
+
+          <ul className="list-disc pl-5 text-xs text-slate-300 space-y-1.5 marker:text-pop-coral">
+            <li>Thông tin đăng nhập, hồ sơ và định danh người chơi</li>
+            <li>Lịch sử kết quả câu hỏi, số điểm và bảng xếp hạng thành tích</li>
+            <li>Tất cả các câu hỏi quiz bạn đã đóng góp kèm bình luận liên quan</li>
+            <li>Các nhóm và phòng thi đấu bạn đang làm chủ sở hữu</li>
+          </ul>
+
+          <div className="pt-2">
+            <label htmlFor="delete-confirm" className="block text-xs font-heading font-bold text-slate-300 mb-2">
+              Nhập từ khóa <span className="text-pop-coral font-mono">{CONFIRM_WORD}</span> để xác nhận:
+            </label>
+            <input
+              id="delete-confirm"
+              type="text"
+              value={typed}
+              onChange={(e) => setTyped(e.target.value)}
+              placeholder={CONFIRM_WORD}
+              autoComplete="off"
+              spellCheck={false}
+              className="w-full rounded-xl bg-deep-space border border-cyber-border px-3.5 py-2.5 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pop-coral font-mono placeholder:text-slate-600 transition-colors"
+            />
           </div>
-        )}
+
+          {error && (
+            <div role="alert" className="p-3 rounded-xl bg-pop-coral/15 border border-pop-coral/40 flex items-center gap-2.5 text-xs text-pop-coral font-medium">
+              <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{error}</span>
+            </div>
+          )}
+        </div>
       </Modal>
-    </section>
+    </div>
   );
 }
