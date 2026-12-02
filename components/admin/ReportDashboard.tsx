@@ -1,10 +1,15 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { triggerReportAction } from '@/lib/actions/admin';
+import { triggerReportAction } from '@/lib/actions/admin-actions';
 import type { ReportStatus } from '@/lib/services/admin/report-admin';
+import { Badge, Button, Card, CardHeader, CardTitle, CardContent } from '@heizdoobert/quickquiz-ui';
 
-export default function ReportDashboard({ initial }: { initial: ReportStatus }) {
+interface ReportDashboardProps {
+  initial: ReportStatus;
+}
+
+export default function ReportDashboard({ initial }: ReportDashboardProps) {
   const [status, setStatus] = useState<ReportStatus>(initial);
   const [customEmail, setCustomEmail] = useState<string>('');
   const [feedback, setFeedback] = useState<string>('');
@@ -34,100 +39,156 @@ export default function ReportDashboard({ initial }: { initial: ReportStatus }) 
 
   return (
     <div className="space-y-6">
-      <div className="p-4 rounded-lg border border-cyber-border bg-cyber-violet/20">
-        <h2 className="text-lg font-heading font-bold text-white mb-2">Cronjob Status & Schedule</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-          <div>
-            <span className="text-slate-400">Schedule: </span>
-            <code className="text-neo-mint font-mono">{status.cronSchedule} (Daily midnight UTC)</code>
-          </div>
-          <div>
-            <span className="text-slate-400">Delivery Status: </span>
-            {status.configured ? (
-              <span className="text-neo-mint font-semibold">Configured</span>
-            ) : (
-              <span className="text-pop-coral font-semibold">Missing SendGrid / Email Config</span>
-            )}
-          </div>
-          <div>
-            <span className="text-slate-400">Recipient Email: </span>
-            <span className="text-slate-200">{status.recipientEmail ?? 'None configured'}</span>
-          </div>
-          <div>
-            <span className="text-slate-400">CRON_SECRET: </span>
-            {status.cronSecretConfigured ? (
-              <span className="text-neo-mint">Active</span>
-            ) : (
-              <span className="text-pop-coral">Not configured</span>
-            )}
-          </div>
-        </div>
+      {/* Moderation & Health Status Badges Bar */}
+      <div className="flex flex-wrap items-center gap-3 p-3.5 rounded-lg border border-cyber-border/70 bg-cyber-violet/20">
+        <span className="text-xs font-mono uppercase text-slate-400">System Moderation State:</span>
+        <Badge
+          variant="success"
+          size="sm"
+          className="bg-neo-mint/15 text-neo-mint border border-neo-mint/40 font-mono"
+        >
+          approved
+        </Badge>
+        <Badge
+          variant="warning"
+          size="sm"
+          className="bg-star-gold/15 text-star-gold border border-star-gold/40 font-mono"
+        >
+          pending
+        </Badge>
+        <Badge
+          variant="danger"
+          size="sm"
+          className="bg-pop-coral/15 text-pop-coral border border-pop-coral/40 font-mono"
+        >
+          quarantined
+        </Badge>
       </div>
 
-      <div className="p-4 rounded-lg border border-cyber-border bg-cyber-violet/20">
-        <h2 className="text-lg font-heading font-bold text-white mb-2">Current System Health</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm mb-4">
-          <div className="p-3 bg-cyber-violet/40 rounded border border-cyber-border">
-            <span className="text-slate-400 block text-xs">Database</span>
-            <span
-              className={`font-bold ${
-                metrics.dbStatus === 'healthy' ? 'text-neo-mint' : 'text-pop-coral'
+      {/* Cronjob Status & Schedule Card */}
+      <Card variant="elevated" className="border-cyber-border/80 bg-cyber-violet/25">
+        <CardHeader>
+          <CardTitle className="text-lg font-heading font-bold text-white">
+            Cronjob Status & Schedule
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div>
+              <span className="text-slate-400">Schedule: </span>
+              <code className="text-neo-mint font-mono">{status.cronSchedule} (Daily midnight UTC)</code>
+            </div>
+            <div>
+              <span className="text-slate-400">Delivery Status: </span>
+              {status.configured ? (
+                <Badge variant="success" size="sm" className="font-semibold">
+                  Configured
+                </Badge>
+              ) : (
+                <Badge variant="danger" size="sm" className="font-semibold">
+                  Missing SendGrid / Email Config
+                </Badge>
+              )}
+            </div>
+            <div>
+              <span className="text-slate-400">Recipient Email: </span>
+              <span className="text-slate-200 font-mono text-xs">
+                {status.recipientEmail ?? 'None configured'}
+              </span>
+            </div>
+            <div>
+              <span className="text-slate-400">CRON_SECRET: </span>
+              {status.cronSecretConfigured ? (
+                <Badge variant="success" size="sm">Active</Badge>
+              ) : (
+                <Badge variant="danger" size="sm">Not configured</Badge>
+              )}
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Current System Health & Metrics */}
+      <Card variant="elevated" className="border-cyber-border/80 bg-cyber-violet/25">
+        <CardHeader>
+          <CardTitle className="text-lg font-heading font-bold text-white">
+            Current System Health
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+            {/* Database status */}
+            <div className="p-4 bg-cyber-violet/40 rounded-lg border border-cyber-border/80 space-y-1">
+              <span className="text-slate-400 block text-xs uppercase font-mono">Database</span>
+              <span
+                className={`font-black font-mono text-xl ${
+                  metrics.dbStatus === 'healthy' ? 'text-neo-mint' : 'text-pop-coral'
+                }`}
+              >
+                {metrics.dbStatus.toUpperCase()}
+              </span>
+              {metrics.dbError && (
+                <p className="text-xs text-pop-coral mt-1 font-mono">{metrics.dbError}</p>
+              )}
+            </div>
+
+            {/* Total Users */}
+            <div className="p-4 bg-cyber-violet/40 rounded-lg border border-cyber-border/80 space-y-1">
+              <span className="text-slate-400 block text-xs uppercase font-mono">Total Users</span>
+              <span className="text-2xl font-black font-mono text-white">
+                {metrics.totalUsers?.toLocaleString() ?? '—'}
+              </span>
+            </div>
+
+            {/* Total Questions */}
+            <div className="p-4 bg-cyber-violet/40 rounded-lg border border-cyber-border/80 space-y-1">
+              <span className="text-slate-400 block text-xs uppercase font-mono">Total Questions</span>
+              <span className="text-2xl font-black font-mono text-white">
+                {metrics.totalQuestions?.toLocaleString() ?? '—'}
+              </span>
+            </div>
+          </div>
+
+          {/* Trigger Report Actions */}
+          <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-cyber-border/60">
+            <input
+              type="email"
+              value={customEmail}
+              onChange={(e) => setCustomEmail(e.target.value)}
+              placeholder="Custom recipient email (optional)"
+              className="px-3.5 py-2 rounded-lg bg-cyber-violet/60 border border-cyber-border text-white text-sm placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neo-mint min-w-[280px]"
+            />
+            <Button
+              type="button"
+              variant="cyber-accent"
+              size="md"
+              disabled={pending || !status.configured}
+              onClick={runTrigger}
+              className="font-heading font-bold"
+            >
+              {pending ? 'Sending...' : 'Trigger Report Now'}
+            </Button>
+            {!status.configured && (
+              <span className="text-xs text-slate-400">
+                Set SENDGRID_API_KEY and PRODUCT_REPORT_EMAIL to enable dispatch.
+              </span>
+            )}
+          </div>
+
+          {feedback && (
+            <p
+              role="status"
+              className={`p-3 rounded-lg text-sm font-semibold border ${
+                isError
+                  ? 'bg-pop-coral/10 border-pop-coral/30 text-pop-coral'
+                  : 'bg-neo-mint/10 border-neo-mint/30 text-neo-mint'
               }`}
             >
-              {metrics.dbStatus.toUpperCase()}
-            </span>
-            {metrics.dbError && <p className="text-xs text-pop-coral mt-1">{metrics.dbError}</p>}
-          </div>
-
-          <div className="p-3 bg-cyber-violet/40 rounded border border-cyber-border">
-            <span className="text-slate-400 block text-xs">Total Users</span>
-            <span className="text-xl font-bold text-white">
-              {metrics.totalUsers?.toLocaleString() ?? '—'}
-            </span>
-          </div>
-
-          <div className="p-3 bg-cyber-violet/40 rounded border border-cyber-border">
-            <span className="text-slate-400 block text-xs">Total Questions</span>
-            <span className="text-xl font-bold text-white">
-              {metrics.totalQuestions?.toLocaleString() ?? '—'}
-            </span>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-cyber-border">
-          <input
-            type="email"
-            value={customEmail}
-            onChange={(e) => setCustomEmail(e.target.value)}
-            placeholder="Custom recipient email (optional)"
-            className="px-3 py-2 rounded bg-cyber-violet/60 border border-cyber-border text-white text-sm placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neo-mint min-w-[280px]"
-          />
-          <button
-            type="button"
-            disabled={pending || !status.configured}
-            onClick={runTrigger}
-            className="px-4 py-2 rounded-lg bg-neo-mint text-black font-heading font-bold text-sm hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neo-mint"
-          >
-            {pending ? 'Sending...' : 'Trigger Report Now'}
-          </button>
-          {!status.configured && (
-            <span className="text-xs text-slate-400">
-              Set SENDGRID_API_KEY and PRODUCT_REPORT_EMAIL to enable dispatch.
-            </span>
+              {feedback}
+            </p>
           )}
-        </div>
-
-        {feedback && (
-          <p
-            role="status"
-            className={`mt-4 text-sm font-semibold ${
-              isError ? 'text-pop-coral' : 'text-neo-mint'
-            }`}
-          >
-            {feedback}
-          </p>
-        )}
-      </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }

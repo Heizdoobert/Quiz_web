@@ -13,9 +13,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const auth = await authorize('disputes.resolve');
   if (!auth.success) return <AdminDenied code={auth.error.code} />;
   return (
-    <div>
+    <div className="min-h-screen flex flex-col md:flex-row bg-[#0A1128] text-slate-100">
       <AdminNav items={adminNavItems(auth.data.role)} />
-      <main className="max-w-4xl mx-auto px-6 py-8">{children}</main>
+      <main className="flex-1 min-w-0 max-w-6xl mx-auto w-full px-4 sm:px-6 md:px-8 py-8">
+        {children}
+      </main>
     </div>
   );
 }

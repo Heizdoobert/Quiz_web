@@ -1,13 +1,17 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { listQuarantineAction } from '@/lib/actions/admin';
+import { listQuarantineAction } from '@/lib/actions/admin-actions';
 import type { QuarantinedQuestion } from '@/lib/db/questions';
 import QuarantineItem from './QuarantineItem';
 
 const PAGE_SIZE = 20;
 
-export default function QuarantineList({ initial }: { initial: QuarantinedQuestion[] }) {
+interface QuarantineListProps {
+  initial: QuarantinedQuestion[];
+}
+
+export default function QuarantineList({ initial }: QuarantineListProps) {
   const [questions, setQuestions] = useState(initial);
   const [hasMore, setHasMore] = useState(initial.length === PAGE_SIZE);
   const [message, setMessage] = useState('');
@@ -24,12 +28,18 @@ export default function QuarantineList({ initial }: { initial: QuarantinedQuesti
   }
 
   return (
-    <div>
-      <p role="status" className="text-sm text-slate-300 mb-2">{message}</p>
+    <div className="space-y-4">
+      <p role="status" className="text-sm text-slate-300 mb-2">
+        {message}
+      </p>
+
       {questions.length === 0 ? (
-        <p className="text-slate-300">Nothing awaiting moderation.</p>
+        <div className="p-8 rounded-lg border border-cyber-border bg-cyber-violet/10 text-center">
+          <p className="text-slate-300 font-medium">Nothing awaiting moderation.</p>
+          <p className="text-xs text-slate-400 mt-1">All disputes have been resolved or queue is clear.</p>
+        </div>
       ) : (
-        <ul>
+        <ul className="space-y-4">
           {questions.map((q) => (
             <QuarantineItem
               key={q.id}
@@ -42,8 +52,18 @@ export default function QuarantineList({ initial }: { initial: QuarantinedQuesti
           ))}
         </ul>
       )}
+
       {hasMore && (
-        <button type="button" disabled={pending} onClick={loadMore} className="mt-4 underline text-neo-mint">Load more</button>
+        <div className="pt-2 flex justify-center">
+          <button
+            type="button"
+            disabled={pending}
+            onClick={loadMore}
+            className="px-4 py-2 rounded-lg border border-cyber-border bg-cyber-violet/40 hover:bg-cyber-violet/80 text-neo-mint font-medium text-sm transition-colors duration-150"
+          >
+            Load more
+          </button>
+        </div>
       )}
     </div>
   );
