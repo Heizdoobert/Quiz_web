@@ -217,14 +217,14 @@
 **Description:** Overhaul `app/admin/layout.tsx`, `components/admin/AdminNav.tsx`, `ReportDashboard.tsx`, and `RoleTable.tsx` to provide an accessible, high-density dark cyber dashboard with status chips and moderation action buttons.
 
 **Acceptance criteria:**
-- [ ] Admin sidebar provides compact, collapsible navigation with active route glow markers.
-- [ ] Metric cards show key performance indicators with icon badges and trend markers.
-- [ ] Role and quarantine tables feature clean alternating rows, status badges (`active`, `quarantined`, `banned`), and accessible action buttons.
+- [x] Admin sidebar provides compact, collapsible navigation with active route glow markers.
+- [x] Metric cards show key performance indicators with icon badges and trend markers.
+- [x] Role and quarantine tables feature clean alternating rows, status badges (`active`, `quarantined`, `banned`), and accessible action buttons.
 
 **Verification:**
-- [ ] Tests pass: `npx vitest run components/admin/`
-- [ ] Build succeeds: `npm run type-check`
-- [ ] Manual check: Navigate through admin dashboard tabs; verify layout density and button actions.
+- [x] Tests pass: `npx vitest run components/admin/`
+- [x] Build succeeds: `npm run type-check`
+- [x] Manual check: Navigate through admin dashboard tabs; verify layout density and button actions.
 
 **Dependencies:** Task 1, Task 2
 

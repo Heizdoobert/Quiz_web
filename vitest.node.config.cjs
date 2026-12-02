@@ -21,7 +21,7 @@ module.exports = {
     globals: true,
     setupFiles: ['./tests/setup-env.ts'],
     pool: 'forks',
-    exclude: ['**/node_modules/**', '**/dist/**', '.claude/**', '.worktrees/**', '.agents/**', 'e2e/**'],
+    exclude: ['**/node_modules/**', '**/dist/**', '**/.git/**', '.claude/**', '.worktrees/**', '.agents/**', 'e2e/**', '**/gameops-sentinel/**', '**/.venv/**', '**/venv/**'],
 
     coverage: {
       provider: 'v8',
